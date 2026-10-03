@@ -548,8 +548,7 @@ export default function VendorLayout() {
       </aside>
 
       <div
-        className="min-h-screen transition-all duration-300"
-        style={{ paddingLeft: sidebarCollapsed ? "68px" : "240px" }}
+        className={`min-h-screen transition-all duration-300 ${sidebarCollapsed ? "lg:pl-[68px]" : "lg:pl-[240px]"}`}
       >
         <header className="sticky top-0 z-30 flex h-[67px] items-center border-b border-border bg-header-bg px-4 shadow-dashboard-header sm:px-6">
           <button
@@ -578,7 +577,7 @@ export default function VendorLayout() {
             </svg>
           </button>
 
-          <span className="truncate text-base font-bold text-text-main md:hidden">{currentTitle}</span>
+          <span className="min-w-0 flex-1 truncate text-base font-bold text-text-main md:hidden">{currentTitle}</span>
 
           <div className="ml-auto flex items-center gap-2 sm:gap-2.5">
             <NotificationBell />
@@ -622,7 +621,7 @@ export default function VendorLayout() {
               </button>
 
               {profileOpen && (
-                <div className="absolute right-0 top-12 w-64 rounded-dashboard-card border border-border bg-surface p-2 shadow-dashboard-dropdown">
+                <div className="absolute right-0 top-12 w-64 max-w-[calc(100vw-2rem)] rounded-dashboard-card border border-border bg-surface p-2 shadow-dashboard-dropdown">
                   <div className="border-b border-border px-4 py-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <strong className="block truncate text-sm text-text-main">{vendorCompany}</strong>
@@ -669,7 +668,7 @@ export default function VendorLayout() {
           </div>
         </header>
 
-        <main className="min-h-[calc(100vh-67px)] p-4 sm:p-5 lg:p-5">
+        <main className="min-h-[calc(100vh-67px)] p-4 sm:p-5">
           <Outlet />
         </main>
       </div>

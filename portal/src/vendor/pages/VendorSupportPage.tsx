@@ -254,7 +254,7 @@ export default function VendorSupportPage() {
     <div className="space-y-5">
       {toast && (
         <div
-          className={`fixed right-5 top-20 z-[90] flex max-w-sm items-start gap-3 rounded-dashboard-card border px-4 py-3 shadow-dashboard-dropdown ${
+          className={`fixed left-5 right-5 top-20 z-[90] flex max-w-sm items-start gap-3 rounded-dashboard-card border px-4 py-3 shadow-dashboard-dropdown sm:left-auto ${
             toast.type === "success"
               ? "border-success/20 bg-success-soft text-success"
               : "border-danger/20 bg-danger-soft text-danger"

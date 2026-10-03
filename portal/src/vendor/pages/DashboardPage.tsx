@@ -156,17 +156,17 @@ function LoadingCards() {
 function StatCard({ title, value, change, iconClass, icon, linkLabel, linkTo }: { title: string; value: string; change: string; iconClass: string; icon: React.ReactNode; linkLabel?: string; linkTo?: string }) {
   return (
     <section className="rounded-dashboard-card border border-border bg-surface p-5 shadow-dashboard-card hover:shadow-dashboard-card-hover transition-shadow">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
+      <div className="flex items-start justify-between gap-3 sm:gap-4">
+        <div className="min-w-0 flex-1">
           <span className="text-xs font-semibold text-text-muted uppercase tracking-wide">{title}</span>
-          <strong className="mt-1.5 block text-2xl font-extrabold leading-none text-text-main">{value}</strong>
+          <strong className="mt-1.5 block text-xl font-extrabold leading-none text-text-main sm:text-2xl">{value}</strong>
           {linkLabel && linkTo ? (
             <Link to={linkTo} className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-primary-700 hover:text-primary-900">{change}</Link>
           ) : (
             <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-success"><IconArrowUp />{change}</span>
           )}
         </div>
-        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${iconClass}`}>{icon}</span>
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl sm:h-11 sm:w-11 ${iconClass}`}>{icon}</span>
       </div>
     </section>
   );
@@ -233,7 +233,7 @@ export default function VendorDashboardPage() {
   if (loading) {
     return (
       <div className="space-y-4">
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
           <LoadingCards />
         </section>
       </div>
@@ -242,9 +242,9 @@ export default function VendorDashboardPage() {
 
   if (pageError) {
     return (
-      <div className="rounded-dashboard-card border border-red-100 bg-surface p-5 text-sm font-bold text-red-600 shadow-dashboard-card">
-        {pageError}
-        <button type="button" onClick={() => void loadStats()} className="ml-4 rounded-control bg-red-600 px-4 py-2 text-sm font-bold text-white">Retry</button>
+      <div className="rounded-dashboard-card border border-red-100 bg-surface p-5 shadow-dashboard-card">
+        <p className="text-sm font-bold text-red-600">{pageError}</p>
+        <button type="button" onClick={() => void loadStats()} className="mt-4 w-full rounded-control bg-red-600 px-4 py-2 text-sm font-bold text-white sm:mt-0 sm:w-auto sm:ml-4">Retry</button>
       </div>
     );
   }
@@ -267,7 +267,7 @@ export default function VendorDashboardPage() {
 
   return (
     <div className="space-y-4">
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
         <StatCard title="Properties" value={formatNumber(stats.propertyStats.total)} change={`${stats.propertyStats.active} active`} iconClass="bg-success-soft text-success" icon={<IconProperties />} linkLabel="Manage" linkTo="/vendor/properties" />
         <StatCard title="Bookings" value={formatNumber(stats.bookingStats.total)} change={`${stats.bookingStats.completed} completed`} iconClass="bg-info-soft text-info" icon={<IconBookings />} linkLabel="View" linkTo="/vendor/bookings" />
         <StatCard title="Revenue" value={formatMoney(stats.revenueStats.total)} change={`${stats.paymentStats.total} payments`} iconClass="bg-primary-50 text-primary-700" icon={<IconRevenue />} />
@@ -276,15 +276,15 @@ export default function VendorDashboardPage() {
         <StatCard title="Your Earnings" value={formatMoney(stats.vendor.totalEarnings)} change={`Commission: ${formatMoney(stats.revenueStats.commission)}`} iconClass="bg-success-soft text-success" icon={<IconEarnings />} linkLabel="Details" linkTo="/vendor/earnings" />
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
         <section className="rounded-dashboard-card border border-border bg-surface p-5 shadow-dashboard-card">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold text-text-main">Bookings</h3>
             <span className="text-xs text-text-muted">{stats.bookingStats.total} total</span>
           </div>
-          <div className="mt-4 flex items-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center gap-4">
             <DonutChart segments={bookingDonutSegments} size={90} />
-            <div className="space-y-1.5">
+            <div className="min-w-[140px] flex-1 space-y-1.5">
               {bookingDonutSegments.map((segment) => (
                 <div key={segment.label} className="flex items-center gap-2 text-xs">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: segment.color }} />
@@ -350,7 +350,7 @@ export default function VendorDashboardPage() {
             </div>
           </div>
           <div className="mt-4">
-            <Link to="/vendor/payouts" className="inline-flex h-9 items-center justify-center gap-2 rounded-control bg-primary-700 px-4 text-xs font-bold text-white transition hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-600/20">
+            <Link to="/vendor/payouts" className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-control bg-primary-700 px-4 text-xs font-bold text-white transition hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-600/20 sm:w-auto">
               View All Payouts
             </Link>
           </div>
@@ -387,15 +387,15 @@ export default function VendorDashboardPage() {
           ) : (
             <div className="mt-4 space-y-2">
               {stats.recentBookings.map((booking) => (
-                <div key={booking.id} className="flex items-center gap-3 rounded-control border border-border bg-surface-soft p-3 transition hover:bg-surface-muted">
-                  <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-extrabold shrink-0 ${statusStyles[booking.status] || statusStyles.REQUESTED}`}>
+                <div key={booking.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-control border border-border bg-surface-soft p-3 transition hover:bg-surface-muted">
+                  <span className={`inline-flex shrink-0 rounded-full border px-2.5 py-1 text-xs font-extrabold ${statusStyles[booking.status] || statusStyles.REQUESTED}`}>
                     {statusLabels[booking.status] || booking.status}
                   </span>
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-[140px]">
                     <strong className="block truncate text-xs font-extrabold text-text-main">{booking.guestName}</strong>
                     <span className="block truncate text-[10px] text-text-muted">{booking.property.title}</span>
                   </div>
-                  <strong className="text-xs font-extrabold text-text-main shrink-0">{formatMoney(Number(booking.estimatedTotal))}</strong>
+                  <strong className="shrink-0 text-xs font-extrabold text-text-main">{formatMoney(Number(booking.estimatedTotal))}</strong>
                 </div>
               ))}
             </div>
@@ -412,15 +412,15 @@ export default function VendorDashboardPage() {
           ) : (
             <div className="mt-4 space-y-2">
               {stats.recentPayouts.map((payout) => (
-                <div key={payout.id} className="flex items-center gap-3 rounded-control border border-border bg-surface-soft p-3 transition hover:bg-surface-muted">
-                  <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-extrabold shrink-0 ${payout.status === "PAID" ? "border-success/20 bg-success-soft text-success" : "border-warning/20 bg-warning-soft text-warning"}`}>
+                <div key={payout.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-control border border-border bg-surface-soft p-3 transition hover:bg-surface-muted">
+                  <span className={`inline-flex shrink-0 rounded-full border px-2.5 py-1 text-xs font-extrabold ${payout.status === "PAID" ? "border-success/20 bg-success-soft text-success" : "border-warning/20 bg-warning-soft text-warning"}`}>
                     {payout.status === "PAID" ? "Paid" : "Pending"}
                   </span>
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-[140px]">
                     <strong className="block truncate text-xs font-extrabold text-text-main">{payout.booking.guestName}</strong>
                     <span className="block truncate text-[10px] text-text-muted">{payout.booking.property.title}</span>
                   </div>
-                  <strong className="text-xs font-extrabold text-success shrink-0">{formatMoney(Number(payout.vendorEarning))}</strong>
+                  <strong className="shrink-0 text-xs font-extrabold text-success">{formatMoney(Number(payout.vendorEarning))}</strong>
                 </div>
               ))}
             </div>
@@ -433,7 +433,7 @@ export default function VendorDashboardPage() {
 
       <section className="rounded-dashboard-card border border-border bg-surface p-5 shadow-dashboard-card">
         <h3 className="text-sm font-extrabold text-text-main">Quick Links</h3>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-6">
           <Link to="/vendor/properties" className="flex flex-col items-center gap-2 rounded-control border border-border bg-surface-soft p-4 transition hover:bg-surface-muted">
             <span className="grid h-10 w-10 place-items-center rounded-lg bg-success-soft text-success"><IconProperties /></span>
             <span className="text-xs font-extrabold text-text-main">Properties</span>

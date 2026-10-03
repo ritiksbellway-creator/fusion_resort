@@ -803,7 +803,7 @@ export default function RoomInventoryPage() {
 
       {toast && (
         <div
-          className={`fixed right-5 top-20 z-[90] flex max-w-sm items-start gap-3 rounded-dashboard-card border px-4 py-3 shadow-dashboard-dropdown ${
+          className={`fixed left-5 right-5 top-20 z-[90] flex max-w-sm items-start gap-3 rounded-dashboard-card border px-4 py-3 shadow-dashboard-dropdown sm:left-auto ${
             toast.type === "success"
               ? "border-success/20 bg-success-soft text-success"
               : "border-danger/20 bg-danger-soft text-danger"
@@ -1340,7 +1340,7 @@ export default function RoomInventoryPage() {
             }}
           />
 
-          <section className="relative z-10 w-full max-w-md rounded-dashboard-large border border-border bg-surface p-6 shadow-dashboard-dropdown">
+          <section className="relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-dashboard-large border border-border bg-surface p-6 shadow-dashboard-dropdown">
             <span className="grid h-12 w-12 place-items-center rounded-full bg-danger-soft text-danger">
               <TrashIcon />
             </span>

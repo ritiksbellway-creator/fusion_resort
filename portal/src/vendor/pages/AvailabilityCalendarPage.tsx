@@ -1532,7 +1532,7 @@ export default function AvailabilityCalendarPage() {
 
       {toast && (
         <div
-          className={`fixed right-5 top-20 z-[100] flex max-w-sm items-start gap-3 rounded-dashboard-card border px-4 py-3 shadow-dashboard-dropdown ${
+          className={`fixed left-5 right-5 top-20 z-[100] flex max-w-sm items-start gap-3 rounded-dashboard-card border px-4 py-3 shadow-dashboard-dropdown sm:left-auto ${
             toast.type ===
             "success"
               ? "border-success/20 bg-success-soft text-success"

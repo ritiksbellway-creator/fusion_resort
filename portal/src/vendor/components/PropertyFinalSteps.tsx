@@ -1136,7 +1136,7 @@ export default function PropertyFinalSteps({
     <div className="space-y-5">
       {submitConfirmOpen && (
         <div className="fixed inset-0 z-[120] grid place-items-center bg-black/40 px-4 backdrop-blur-sm">
-          <section className="w-full max-w-md rounded-dashboard-large border border-border bg-surface p-6 text-center shadow-dashboard-lg">
+          <section className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-dashboard-large border border-border bg-surface p-6 text-center shadow-dashboard-lg">
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary-50 text-2xl font-extrabold text-primary-700">
               ?
             </span>
@@ -1928,7 +1928,7 @@ export default function PropertyFinalSteps({
               </div>
             </div>
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
               {reviewChecklist.map(
                 (item) => (
                   <button
