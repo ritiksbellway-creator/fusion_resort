@@ -110,7 +110,7 @@ export default function VendorBookingsPage() {
             <p className="mt-1 text-sm text-text-muted">Manage booking requests received for your properties.</p>
           </div>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link to="/vendor/earnings" className="inline-flex h-11 items-center justify-center gap-2 rounded-control border border-success/30 bg-success-soft px-5 text-sm font-bold text-success transition hover:bg-success/10">
             View Earnings
           </Link>
